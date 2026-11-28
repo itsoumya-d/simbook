@@ -67,4 +67,34 @@ void main() {
       expect(CatalogSearch.suggestions(books, 'trail'), ['A', 'B']);
     },
   );
+  test('filters books strictly by topic, genre, or category', () {
+    const books = [
+      Book(
+        id: '1',
+        title: 'Habits Guide',
+        author: 'James',
+        coverImageUrl: '',
+        category: 'Productivity',
+        tags: ['habits', 'self-help'],
+      ),
+      Book(
+        id: '2',
+        title: 'Deep Thought',
+        author: 'Cal',
+        coverImageUrl: '',
+        category: 'Focus',
+        tags: ['work', 'concentration'],
+      ),
+    ];
+    expect(
+      CatalogSearch.filterByTopic(books, 'productivity').map((b) => b.id),
+      ['1'],
+    );
+    expect(
+      CatalogSearch.filterByTopic(books, 'concentration').map((b) => b.id),
+      ['2'],
+    );
+    expect(CatalogSearch.filterByTopic(books, 'nonexistent'), isEmpty);
+    expect(CatalogSearch.filterByTopic(books, '   '), isEmpty);
+  });
 }

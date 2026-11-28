@@ -24,6 +24,21 @@ class CatalogSearch {
     }).toList();
   }
 
+  /// Filters books matching a specific genre, category, or tag topic.
+  static List<Book> filterByTopic(Iterable<Book> books, String topic) {
+    final normalized = normalize(topic);
+    if (normalized.isEmpty) return [];
+    return books.where((book) {
+      final topics = [
+        ...book.genres,
+        ...book.tags,
+        book.category ?? '',
+        book.subcategory ?? '',
+      ].map(normalize);
+      return topics.any((t) => t == normalized || t.contains(normalized));
+    }).toList();
+  }
+
   static List<String> suggestions(Iterable<Book> books, String query) {
     return filter(
       books,
